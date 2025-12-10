@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Demostración - LexPro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Crimson+Text:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0A1628 0%, #1A2942 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #FAF8F5;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0A1628 0%, #1A2942 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #D4AF37;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #D4AF37 0%, #E8C968 100%);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.75rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #E8C968 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            opacity: 0.85;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.05em;
+            color: #E8C968;
+        }
+
+        .content {
+            padding: 2.5rem;
+        }
+
+        .intro {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2.5rem;
+            border-left: 5px solid #D4AF37;
+            box-shadow: 0 4px 12px rgba(10, 22, 40, 0.08);
+        }
+
+        .intro h2 {
+            color: #0A1628;
+            margin-bottom: 0.75rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+        }
+
+        .intro p {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: #4A5568;
+        }
+
+        .step {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(10, 22, 40, 0.06);
+        }
+
+        .step:hover {
+            border-color: #D4AF37;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #D4AF37 0%, #E8C968 100%);
+            color: #0A1628;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 48px;
+            font-weight: 700;
+            margin-right: 1.25rem;
+            font-size: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .step-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #0A1628;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .step-time {
+            display: inline-block;
+            background: #FEF5E7;
+            color: #92400E;
+            padding: 0.375rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            margin-left: auto;
+            border: 1px solid #FDECC8;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .step-content {
+            color: #4A5568;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+            font-size: 1.0625rem;
+        }
+
+        .step-actions {
+            list-style: none;
+            padding-left: 1.25rem;
+        }
+
+        .step-actions li {
+            padding: 0.625rem 0;
+            color: #1A1A1A;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .step-actions li:before {
+            content: "→";
+            color: #D4AF37;
+            font-weight: 700;
+            position: absolute;
+            left: -1.25rem;
+            font-size: 1.125rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #FEF5E7 0%, #FDECC8 100%);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            color: #0A1628;
+            border: 1px solid #E8C968;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #0A1628 0%, #1A2942 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            margin-top: 2.5rem;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 8px 24px rgba(10, 22, 40, 0.2);
+        }
+
+        .cta h3 {
+            font-size: 1.875rem;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            color: #E8C968;
+        }
+
+        .cta p {
+            font-size: 1.125rem;
+            opacity: 0.85;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4AF37 0%, #E8C968 100%);
+            color: #0A1628;
+            padding: 1.125rem 2.25rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin: 0.75rem;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.125rem;
+            letter-spacing: 0.02em;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #B8941F 0%, #D4AF37 100%);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin: 2.5rem 0;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            border: 2px solid #E2E8F0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(10, 22, 40, 0.06);
+        }
+
+        .feature:hover {
+            border-color: #D4AF37;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            color: #0A1628;
+            margin-bottom: 0.375rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.125rem;
+        }
+
+        .feature-desc {
+            font-size: 1rem;
+            color: #4A5568;
+            font-style: italic;
+        }
+
+        .key-points {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 0.75rem;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(10, 22, 40, 0.08);
+        }
+
+        .key-points h3 {
+            color: #0A1628;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.625rem;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-points li {
+            padding: 0.75rem 0;
+            color: #4A5568;
+            font-size: 1.0625rem;
+            line-height: 1.6;
+        }
+
+        .key-points strong {
+            color: #0A1628;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚖️ LexPro</h1>
+            <p>Guía de Demostración Profesional · 3 Minutos</p>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <h2>🎯 Objetivo de la Demostración</h2>
+                <p>Presentar cómo LexPro integra automáticamente WhatsApp, Email, notas de voz y documentos en un único
+                    panel inteligente diseñado específicamente para despachos de abogados profesionales.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-title">WhatsApp</div>
+                    <div class="feature-desc">Integrado</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📧</div>
+                    <div class="feature-title">Email</div>
+                    <div class="feature-desc">Sincronizado</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎤</div>
+                    <div class="feature-title">Audio</div>
+                    <div class="feature-desc">Transcrito</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📄</div>
+                    <div class="feature-title">Documentos</div>
+                    <div class="feature-desc">Organizados</div>
+                </div>
+            </div>
+
+            <h2
+                style="margin: 2.5rem 0 1.5rem 0; color: #0A1628; font-family: 'Playfair Display', serif; font-size: 2rem;">
+                📋 Protocolo de Demostración</h2>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Panel de Control Principal</span>
+                    <span class="step-time">⏱ 30 seg</span>
+                </div>
+                <div class="step-content">
+                    Al acceder a la aplicación, visualizará el <span class="highlight">Panel de Control</span> con una
+                    vista ejecutiva
+                    de la actividad del despacho.
+                </div>
+                <ul class="step-actions">
+                    <li>Observe las <strong>4 métricas principales</strong>: Asuntos Urgentes, Comunicaciones
+                        Pendientes, Expedientes Activos, Documentos Recientes</li>
+                    <li>Revise la sección de <strong>Asuntos Prioritarios</strong> (3 casos que requieren atención
+                        inmediata)</li>
+                    <li>Note cómo cada asunto muestra: expediente, fuente de comunicación (WhatsApp/Email/Audio),
+                        mensaje y timestamp</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Vista Detallada del Expediente</span>
+                    <span class="step-time">⏱ 60 seg</span>
+                </div>
+                <div class="step-content">
+                    Haga clic en <span class="highlight">"Custodia – María R."</span> para visualizar cómo se organiza
+                    toda la
+                    información de un expediente legal.
+                </div>
+                <ul class="step-actions">
+                    <li><strong>Pestaña Resumen Ejecutivo:</strong> Últimos mensajes WhatsApp, correspondencia email y
+                        acciones pendientes</li>
+                    <li><strong>Pestaña Cronología:</strong> Timeline unificado fusionando WhatsApp + Email + Audio +
+                        Documentos en orden temporal</li>
+                    <li><strong>Pestaña Documentación:</strong> Archivo completo de PDFs organizados automáticamente
+                    </li>
+                    <li>Observe cómo el sistema <strong>consolida automáticamente</strong> todas las comunicaciones en
+                        una vista coherente</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Búsqueda Avanzada</span>
+                    <span class="step-time">⏱ 45 seg</span>
+                </div>
+                <div class="step-content">
+                    Acceda a <span class="highlight">"Búsqueda Avanzada"</span> desde el menú de navegación lateral.
+                </div>
+                <ul class="step-actions">
+                    <li>Introduzca términos como <strong>"juzgado"</strong> o <strong>"plazo"</strong> en el motor de
+                        búsqueda</li>
+                    <li>Observe cómo localiza resultados en: Correspondencia Email, Mensajes WhatsApp, Transcripciones
+                        de audio y Documentos (OCR)</li>
+                    <li>Cada resultado presenta el <strong>contexto completo</strong> y la fuente exacta de origen</li>
+                    <li>Los términos de búsqueda aparecen <strong>destacados</strong> para facilitar la revisión</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Gestión de Asuntos Urgentes</span>
+                    <span class="step-time">⏱ 30 seg</span>
+                </div>
+                <div class="step-content">
+                    Seleccione <span class="highlight">"Urgencias"</span> en el menú de navegación.
+                </div>
+                <ul class="step-actions">
+                    <li>Vista tipo <strong>bandeja de prioridades</strong> con todas las comunicaciones urgentes
+                        consolidadas</li>
+                    <li>Cada asunto urgente muestra: nivel de prioridad, cliente/expediente, extracto del mensaje y
+                        canal de origen</li>
+                    <li>Sistema de <strong>clasificación automática</strong> basado en análisis de palabras clave y
+                        contexto legal</li>
+                </ul>
+            </div>
+
+            <div class="cta">
+                <h3>🚀 Iniciar Demostración Interactiva</h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.9;">Acceda al panel profesional y explore todas las
+                    funcionalidades</p>
+                <a href="index.html" class="btn">⚖️ Abrir LexPro</a>
+                <a href="README.md" class="btn">📖 Documentación Técnica</a>
+            </div>
+
+            <div class="key-points">
+                <h3>💡 Propuesta de Valor Principal</h3>
+                <ul>
+                    <li>
+                        ✅ <strong>Optimización del tiempo:</strong> Elimina la búsqueda manual entre múltiples
+                        plataformas (WhatsApp, Email, documentos)
+                    </li>
+                    <li>
+                        ✅ <strong>Integridad de la información:</strong> Todo queda registrado y organizado
+                        automáticamente sin pérdida de datos
+                    </li>
+                    <li>
+                        ✅ <strong>Priorización inteligente:</strong> El sistema identifica y clasifica asuntos urgentes
+                        de forma automática
+                    </li>
+                    <li>
+                        ✅ <strong>Búsqueda potente:</strong> Localice cualquier información en segundos a través de
+                        todos los canales
+                    </li>
+                    <li>
+                        ✅ <strong>Vista unificada:</strong> Toda la comunicación de un expediente consolidada en una
+                        interfaz coherente
+                    </li>
+                    <li>
+                        ✅ <strong>Diseño profesional:</strong> Interfaz elegante y sofisticada acorde a la imagen de un
+                        despacho de prestigio
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
