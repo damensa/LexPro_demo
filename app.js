@@ -32,7 +32,9 @@ const ICONS = {
 
     gavel: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2l6 6-4 4-6-6z"/><path d="M4 12l6 6-4 4-6-6z"/><path d="M8 8l8 8"/><path d="M3 21h18"/></svg>`,
 
-    plus: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`
+    plus: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+
+    menu: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`
 };
 
 // ========================================
@@ -179,7 +181,7 @@ const translations = {
             "Classifica automàticament cada missatge, foto, PDF o nota de veu al cas correcte.",
             "Transcriu àudios i els converteix en text cercable i resumit.",
             "Detecta urgències i terminis del jutjat de manera automàtica.",
-            "Genera resums perquè no calgui llegir totes les converses o correus.",
+            "Genera resums perquè no calgui llegir totes les converses o correos.",
             "Construeix la línia temporal del cas amb tota la informació fusionada.",
             "Cercador intel·ligent: troba qualsevol dada en segons.",
             "Gestiona documents i els ordena sense que l'advocat hagi de fer res.",
@@ -467,11 +469,26 @@ function setLanguage(lang) {
     render();
 }
 
+function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.mobile-overlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+}
+
+function closeSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.mobile-overlay');
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+}
+
 function renderSidebar() {
     const activeLangStyle = "color: var(--primary-navy); font-weight: bold; background: var(--accent-gold-light);";
     const inactiveLangStyle = "color: rgba(255,255,255,0.7); background: transparent;";
 
     return `
+        <div class="mobile-overlay" onclick="closeSidebar()"></div>
         <aside class="sidebar">
             <div class="sidebar-logo">
                 <h1>${ICONS.scales} ${t('app_title')}</h1>
@@ -543,7 +560,7 @@ function renderDashboard() {
         </div>
         
         <div class="stats-grid">
-            <div class="stat-card" onclick="navigateTo('urgencias')">
+            <div class="stat-card" onclick="navigateTo('urgencias')" style="cursor: pointer;">
                 <div class="stat-card-header">
                     <div>
                         <div class="stat-value">${urgencias.length}</div>
@@ -553,7 +570,7 @@ function renderDashboard() {
                 </div>
             </div>
             
-            <div class="stat-card" onclick="navigateTo('urgencias')" style="cursor: pointer;">
+            <div class="stat-card">
                 <div class="stat-card-header">
                     <div>
                         <div class="stat-value">${mensajes_pendientes}</div>
@@ -1027,6 +1044,8 @@ function renderDocumentos() {
 
 function navigateTo(view, id = null) {
     currentView = view;
+    // Auto close sidebar on mobile when navigating
+    closeSidebar();
 
     if (view === 'caso') {
         currentView = 'caso';
@@ -1112,6 +1131,9 @@ function render() {
         <div class="app-container">
             ${renderSidebar()}
             <main class="main-content">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    ${ICONS.menu}
+                </button>
                 ${content}
             </main>
         </div>

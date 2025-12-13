@@ -261,6 +261,8 @@ body {
     overflow-y: auto;
     z-index: 100;
     border-right: 1px solid rgba(212, 175, 55, 0.2);
+    /* Transition for responsive slide-in */
+    transition: transform 0.3s ease-in-out;
 }
 
 .sidebar::before {
@@ -366,6 +368,8 @@ body {
     margin-left: 280px;
     padding: var(--spacing-2xl);
     background: var(--bg-cream);
+    min-width: 0;
+    /* Prevents flex items from overflowing */
 }
 
 .page-header {
@@ -777,6 +781,9 @@ body {
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-xl);
     border-bottom: 2px solid var(--border-color);
+    /* For responsive scrolling */
+    overflow-x: auto;
+    padding-bottom: 2px;
 }
 
 .tab {
@@ -791,6 +798,8 @@ body {
     margin-bottom: -2px;
     font-family: var(--font-accent);
     font-size: 1.125rem;
+    white-space: nowrap;
+    /* Prevent tabs from breaking lines */
 }
 
 .tab:hover {
@@ -944,6 +953,9 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: var(--spacing-sm);
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    gap: 0.5rem;
 }
 
 .search-result-source {
@@ -1012,10 +1024,14 @@ body {
     justify-content: center;
     font-size: 1.5rem;
     box-shadow: var(--shadow-md);
+    flex-shrink: 0;
+    /* Prevent shrinking */
 }
 
 .document-info {
     flex: 1;
+    min-width: 0;
+    /* Enable text truncation */
 }
 
 .document-name {
@@ -1024,6 +1040,9 @@ body {
     margin-bottom: 0.25rem;
     font-family: var(--font-serif);
     font-size: 1.0625rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .document-meta {
@@ -1033,31 +1052,166 @@ body {
 }
 
 /* ========================================
-   UTILITIES
+   MOBILE & RESPONSIVE DESIGN (ADDED)
    ======================================== */
+
+.mobile-menu-btn {
+    display: none;
+    /* Hidden on desktop */
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 200;
+    background: var(--primary-navy);
+    color: var(--accent-gold);
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+}
+
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 90;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mobile-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+
+    /* Layout Adjustments */
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 4rem 1.5rem 2rem 1.5rem;
+        /* Add top padding for menu button */
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    /* Login Stacking */
+    .login-card {
+        flex-direction: column;
+        min-height: auto;
+        max-width: 500px;
+    }
+
+    .login-info-side {
+        padding: 2rem;
+        order: 2;
+        /* Move below form on mobile */
+    }
+
+    .login-form-side {
+        padding: 2rem;
+        order: 1;
+    }
+
+    .login-container {
+        padding: 1rem;
+    }
+
+    /* Grid Adjustments */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        /* Stack stats */
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        /* Stack form columns */
+    }
+
+    /* Page Header */
+    .page-title {
+        font-size: 2rem;
+    }
+
+    /* Document List */
+    .document-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .document-item button {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    .document-info {
+        width: 100%;
+    }
+
+    .document-name {
+        white-space: normal;
+    }
+
+    /* Header with button inside cases */
+    .page-header[style*="justify-content: space-between"] {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .page-header button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.75rem;
+    }
+
+    .timeline::before {
+        left: -10px;
+        /* Adjust timeline line position if needed, or hide */
+    }
+
+    .timeline {
+        padding-left: 0;
+    }
+
+    .timeline::before,
+    .timeline-item::before {
+        display: none;
+        /* Simplify timeline on very small screens */
+    }
+
+    .timeline-content {
+        border-left: 4px solid var(--accent-gold);
+    }
+}
+
+/* Utilities */
 .hidden {
     display: none !important;
 }
 
 .fade-in {
     animation: fadeIn 0.4s ease-in;
-}
-
-/* Tablet and Mobile adjustments for login split */
-@media (max-width: 900px) {
-    .login-card {
-        flex-direction: column;
-    }
-
-    .login-info-side {
-        order: -1;
-        /* Show features on top or hide them if prefered, usually on mobile features go below or simplified */
-        padding: 2rem;
-    }
-
-    .login-form-side {
-        padding: 2rem;
-    }
 }
 
 @keyframes fadeIn {
