@@ -553,7 +553,7 @@ function renderDashboard() {
                 </div>
             </div>
             
-            <div class="stat-card">
+            <div class="stat-card" onclick="navigateTo('urgencias')" style="cursor: pointer;">
                 <div class="stat-card-header">
                     <div>
                         <div class="stat-value">${mensajes_pendientes}</div>
@@ -563,7 +563,7 @@ function renderDashboard() {
                 </div>
             </div>
             
-            <div class="stat-card" onclick="navigateTo('casos')">
+            <div class="stat-card" onclick="navigateTo('casos')" style="cursor: pointer;">
                 <div class="stat-card-header">
                     <div>
                         <div class="stat-value">${casos_activos}</div>
@@ -573,7 +573,7 @@ function renderDashboard() {
                 </div>
             </div>
             
-            <div class="stat-card">
+            <div class="stat-card" onclick="navigateTo('documentos')" style="cursor: pointer;">
                 <div class="stat-card-header">
                     <div>
                         <div class="stat-value">${documentos_nuevos}</div>
@@ -988,6 +988,39 @@ function renderUrgencias() {
     `;
 }
 
+function renderDocumentos() {
+    // For demo purposes, we aggregate documents from the mock case
+    const documentos = mockData.caso_maria.documentos;
+
+    return `
+        <div class="page-header">
+            <h1 class="page-title">${t('nav_docs')}</h1>
+            <p class="page-subtitle">${t('doc_archive')}</p>
+        </div>
+        
+        <div class="card fade-in">
+            <div class="card-header">
+                <h3 class="card-title">${ICONS.document} ${t('doc_archive')}</h3>
+                <span class="card-badge">${documentos.length}</span>
+            </div>
+            <ul class="document-list">
+                ${documentos.map(doc => `
+                    <li class="document-item">
+                        <div class="document-icon">${ICONS.document}</div>
+                        <div class="document-info">
+                            <div class="document-name">${doc.nombre}</div>
+                            <div class="document-meta">${ICONS.clock} ${doc.fecha} • ${doc.tamaño}</div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" style="margin-left: auto;">
+                            Descargar
+                        </button>
+                    </li>
+                `).join('')}
+            </ul>
+        </div>
+    `;
+}
+
 // ========================================
 // NAVIGATION & INTERACTION
 // ========================================
@@ -1067,6 +1100,9 @@ function render() {
             break;
         case 'nuevo_caso':
             content = renderNuevoCaso();
+            break;
+        case 'documentos':
+            content = renderDocumentos();
             break;
         default:
             content = renderDashboard();
