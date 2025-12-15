@@ -108,6 +108,32 @@ vercel
 desplegar.bat
 ```
 
+## 📂 Estructura del Projecte
+
+El projecte s'ha reestructurat per separar la presentació comercial de l'aplicació tècnica:
+
+```bash
+/lexinbox
+ ├── /landing        # Pàgina de presentació (Màrqueting)
+ │    ├── index.html # Landing Page (Home)
+ │    ├── styles.css # Estils específics de la landing
+ │    └── landing.js # Lògica de traducció i UI
+ │
+ ├── /demo           # Aplicació Web (Producte)
+ │    ├── index.html # App SPA (Single Page Application)
+ │    ├── app.js     # Lògica principal de l'aplicació
+ │    └── styles.css # Estils de l'aplicació (Dark/Gold Theme)
+ │
+ ├── /assets         # Recursos compartits (Logos, imatges)
+ └── vercel.json     # Configuració d'enrutament per al desplegament
+```
+
+## 🚀 Desplegament
+
+Gràcies a l'arxiu `vercel.json`, podeu desplegar tot el projecte directament. Vercel s'encarregarà de servir:
+- `lexinbox.com` -> Carrega la Landing Page
+- `lexinbox.com/demo` -> Carrega l'Aplicació
+
 📖 **Ver guía completa:** [GUIA-DESPLIEGUE-VERCEL.md](GUIA-DESPLIEGUE-VERCEL.md)
 
 ## 📦 Estructura del Proyecto

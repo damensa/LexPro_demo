@@ -1,36 +1,29 @@
 {
   "version": 2,
-  "name": "lexpro-demo",
-  "builds": [
+  "rewrites": [
     {
-      "src": "*.html",
-      "use": "@vercel/static"
+      "source": "/demo/(.*)",
+      "destination": "/demo/$1"
     },
     {
-      "src": "*.css",
-      "use": "@vercel/static"
+      "source": "/demo",
+      "destination": "/demo/index.html"
     },
     {
-      "src": "*.js",
-      "use": "@vercel/static"
+      "source": "/assets/(.*)",
+      "destination": "/assets/$1"
     },
     {
-      "src": "*.json",
-      "use": "@vercel/static"
+      "source": "/styles.css",
+      "destination": "/landing/styles.css"
     },
     {
-      "src": "*.md",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/",
-      "dest": "/index.html"
+      "source": "/landing.js",
+      "destination": "/landing/landing.js"
     },
     {
-      "src": "/guia",
-      "dest": "/guia-demo.html"
+      "source": "/",
+      "destination": "/landing/index.html"
     }
   ]
 }
