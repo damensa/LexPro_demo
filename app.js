@@ -2,7 +2,20 @@
 // SVG ICONS - Professional Legal Icons
 // ========================================
 const ICONS = {
-    scales: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M4 9h7l-1.5-3h3L11 9h7"/><path d="M4 9l2 6h4l2-6"/><path d="M13 9l2 6h4l2-6"/></svg>`,
+    scales: `<svg viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 20)">
+            <!-- Envelope -->
+            <rect x="20" y="90" width="200" height="110" rx="12" fill="none" />
+            <polyline points="20,90 120,155 220,90" fill="none" />
+            <!-- Legal base -->
+            <line x1="60" y1="215" x2="180" y2="215" />
+            <line x1="80" y1="215" x2="80" y2="245" />
+            <line x1="120" y1="215" x2="120" y2="245" />
+            <line x1="160" y1="215" x2="160" y2="245" />
+            <!-- Check -->
+            <polyline points="75,150 105,175 165,115" stroke="#D4AF37" stroke-width="15" />
+        </g>
+    </svg>`,
 
     dashboard: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
 
@@ -42,7 +55,7 @@ const ICONS = {
 // ========================================
 const translations = {
     es: {
-        app_title: "LEXHUB",
+        app_title: "LexInbox",
         app_subtitle: "Integra tus comunicaciones",
         nav_dashboard: "Panel Principal",
         nav_urgencies: "Urgencias",
@@ -87,7 +100,7 @@ const translations = {
         login_user: "Usuario",
         login_pass: "Contraseña",
         login_btn: "Acceder al Panel",
-        login_footer: "LEXHUB · Sistema de Gestión Legal Seguro",
+        login_footer: "LexInbox · Sistema de Gestión Legal Seguro",
         btn_new_case: "Nuevo Expediente",
         new_case_title: "Alta de Nuevo Expediente",
         new_case_subtitle: "Configure los datos y fuentes de comunicación del caso",
@@ -116,7 +129,7 @@ const translations = {
         ]
     },
     ca: {
-        app_title: "LEXHUB",
+        app_title: "LexInbox",
         app_subtitle: "Integra les teves comunicacions",
         nav_dashboard: "Tauler Principal",
         nav_urgencies: "Urgències",
@@ -161,7 +174,7 @@ const translations = {
         login_user: "Usuari",
         login_pass: "Contrasenya",
         login_btn: "Accedir al Tauler",
-        login_footer: "LEXHUB · Sistema de Gestió Legal Segur",
+        login_footer: "LexInbox · Sistema de Gestió Legal Segur",
         btn_new_case: "Nou Expedient",
         new_case_title: "Alta de Nou Expedient",
         new_case_subtitle: "Configuri les dades i fonts de comunicació del cas",
@@ -406,7 +419,7 @@ function renderLogin() {
                 <div class="login-form-side">
                     <div class="login-header">
                         <div class="login-logo">${ICONS.scales}</div>
-                        <h1 class="login-title">LEXHUB</h1>
+                        <h1 class="login-title">LexInbox</h1>
                         <p class="login-subtitle">${t('login_subtitle')}</p>
                     </div>
                     
@@ -444,7 +457,7 @@ function renderLogin() {
 
                 <div class="login-info-side">
                     <h3 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 2rem; color: var(--accent-gold-light); border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 1rem;">
-                        ${currentLanguage === 'es' ? '¿Por qué LEXHUB?' : 'Per què LEXHUB?'}
+                        ${currentLanguage === 'es' ? '¿Por qué LexInbox?' : 'Per què LexInbox?'}
                     </h3>
                     <ul class="feature-list">
                         ${features.map(feature => `
@@ -1146,7 +1159,7 @@ function render() {
 
 document.addEventListener('DOMContentLoaded', () => {
     // Check if there is a saved preference
-    const savedLang = localStorage.getItem('lexhub_lang');
+    const savedLang = localStorage.getItem('lexinbox_lang');
     if (savedLang && (savedLang === 'es' || savedLang === 'ca')) {
         currentLanguage = savedLang;
     }
@@ -1154,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Override setLanguage to save to localStorage
     const originalSetLanguage = setLanguage;
     window.setLanguage = function (lang) {
-        localStorage.setItem('lexhub_lang', lang);
+        localStorage.setItem('lexinbox_lang', lang);
         originalSetLanguage(lang);
     };
 

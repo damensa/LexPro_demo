@@ -1,4 +1,4 @@
-# ⚖️ LEXHUB - Integra tus comunicaciones
+# ⚖️ LexInbox - Integra tus comunicaciones
 
 Demo visual interactiva de un panel para despachos de abogados que integra y organiza automáticamente toda la información que llega por WhatsApp, Email y otros canales.
 
@@ -196,7 +196,7 @@ La demo es completamente responsive y se adapta a:
 ```
 Estimado/a [Nombre],
 
-Le presento LEXHUB, nuestro sistema de gestión legal inteligente.
+Le presento LexInbox, nuestro sistema de gestión legal inteligente.
 
 🔗 Demo interactiva: https://lexpro-demo.vercel.app
 
@@ -265,7 +265,7 @@ Demo creada para propósitos de presentación comercial.
 
 ---
 
-**LEXHUB - Integra tus comunicaciones · 2025**
+**LexInbox - Integra tus comunicaciones · 2025**
 
 🌐 **Demo Online:** [Despliega en Vercel](https://vercel.com)  
 📖 **Documentación:** Ver archivos .md en el proyecto  

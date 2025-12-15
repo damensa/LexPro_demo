@@ -1,0 +1,44 @@
+
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .navy-stroke {
+        fill: none;
+        stroke: #0B1A2D;
+        stroke-width: 10;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cream-text {
+        fill: #F3EAD7;
+        font-family: 'Georgia','Times New Roman',serif;
+        font-size: 160px;
+        font-weight: 500;
+      }
+    </style>
+  </defs>
+
+  <!-- Icon -->
+  <g transform="translate(40,40)">
+    <!-- Envelope body -->
+    <rect x="20" y="90" width="200" height="110" rx="12" class="navy-stroke"/>
+    <polyline points="20,90 120,155 220,90" class="navy-stroke"/>
+
+    <!-- Legal base -->
+    <line x1="60" y1="215" x2="180" y2="215" class="navy-stroke"/>
+    <line x1="80" y1="215" x2="80" y2="245" class="navy-stroke"/>
+    <line x1="120" y1="215" x2="120" y2="245" class="navy-stroke"/>
+    <line x1="160" y1="215" x2="160" y2="245" class="navy-stroke"/>
+
+    <!-- Check -->
+    <polyline points="75,150 105,175 165,115"
+              fill="none"
+              stroke="#D4AF37"
+              stroke-width="12"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+  </g>
+
+  <!-- Text -->
+  <text x="300" y="190" class="cream-text">LexInbox</text>
+</svg>
